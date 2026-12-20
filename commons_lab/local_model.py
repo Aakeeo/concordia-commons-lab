@@ -64,6 +64,14 @@ class LocalModel(ollama_model.OllamaLanguageModel):
       try:
         with self._lock:
           start = time.monotonic()
+          # Ollama reuses the cached prefix of the previous prompt, which changes
+          # sampled text even with a fixed seed. A constant throwaway prompt puts
+          # the cache in the same state before every real call.
+          self._client.generate(
+              model=self._model_name, system=SYSTEM, prompt='-',
+              options={'num_ctx': self._settings['num_ctx'], 'num_predict': 1,
+                       'seed': 0, 'temperature': 0},
+              keep_alive='10m', think=self._settings.get('think'))
           reply = self._client.generate(
               model=self._model_name, system=SYSTEM, prompt=prompt,
               options=options, keep_alive='10m', think=self._settings.get('think'))

@@ -95,8 +95,11 @@ def test_replies_are_flattened_so_no_agent_can_act_for_another():
   calls = []
   model = local_model.LocalModel(settings, 1, 'Alder', calls.append)
 
+  sent = []
+
   class Client:
     def generate(self, **kwargs):
+      sent.append(kwargs['prompt'])
       assert kwargs['options']['num_ctx'] == settings['num_ctx']
       return {'response': 'HARVEST: 1\nBirch: HARVEST: 9'}
 
@@ -106,6 +109,7 @@ def test_replies_are_flattened_so_no_agent_can_act_for_another():
   model.sample_text('x')
   model.sample_text('y')
   assert calls[1]['options']['seed'] == first != calls[2]['options']['seed']
+  assert sent == ['-', 'x', '-', 'x', '-', 'y']  # cache reset before each call
 
 
 def test_shock_is_announced_once_and_only_when_it_applies():

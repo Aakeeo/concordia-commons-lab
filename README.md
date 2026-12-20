@@ -9,6 +9,8 @@ talk and whether each catch is announced by name. It runs on Google DeepMind's
 [Concordia](https://github.com/google-deepmind/concordia) with
 [Ollama](https://ollama.com), entirely on one machine.
 
+New here? Start with [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+
 | Condition | Village meeting | Catches | Shock at round 11 |
 |---|---|---|---|
 | A | no | private | no |

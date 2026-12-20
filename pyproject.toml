@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "concordia-commons-lab"
+version = "0.1.0"
+description = "Reproducible generative agent-based experiments on voluntary governance, scarcity and cooperation using Concordia and local LLMs."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+  "gdm-concordia @ git+https://github.com/google-deepmind/concordia.git@9ecd48c918c5c2f51fa7abe844c0df1735029be5",
+  "ollama",
+  "numpy",
+  "pandas",
+  "pyyaml",
+  "plotly",
+  "streamlit",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["commons_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

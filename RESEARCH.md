@@ -51,6 +51,10 @@ run only by nearly exhausting the lake.
 - The sampling seed derives from the run seed and the prompt. Conditions A and B
   therefore receive identical prompts until round 11 and should match up to there;
   that is intended pairing, not a finding.
+- A seed alone did not repeat: Ollama reuses the cached prefix of the previous prompt,
+  which changed sampled replies. In one early test the same prompt and seed gave a
+  proposed cap of 4 in one run and 5 in another. Each call now follows a constant
+  throwaway prompt. Two 3-round runs then matched on all 36 replies.
 - Each reply carries a one-sentence reason, which is logged and never shared.
 - An unreadable request is retried once, then counted as 0 and flagged.
 - When the lake empties, later rounds are filled with zero catch and no AI calls.

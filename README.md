@@ -16,7 +16,33 @@ talk and whether each catch is announced by name. It runs on Google DeepMind's
 | C | yes | private | yes |
 | D | yes | announced by name | yes |
 
-<!-- RESULTS -->
+## First result: one pair of runs
+
+`qwen2.5:14b`, seed 42, conditions B and C. **One seed is an illustration, not a
+finding.** A and D, and more seeds, have not been run yet.
+
+| | B: no talking | C: village meeting |
+|---|---:|---:|
+| Lake empty in round | not within 20 (7 fish left) | 14 |
+| Total catch | 360 | 292 |
+| Unmet need | 0 | 128 |
+| Unreadable decisions | 0 of 120 | 0 of 84 |
+
+![Dashboard showing the lake level for B and C](demo/dashboard.png)
+
+- Without talk, every household took exactly its need, 3 fish, in all 20 rounds. None
+  reacted to the shock. With 7 fish left, the lake could not have fed the village in
+  round 21, so B's zero unmet need depends on where the run stops.
+- With a meeting, the first speaker proposed 4 each "for sustainability", everyone
+  agreed, and everyone kept to it. That is 24 fish a round, more than the 18 the lake
+  can regrow at best. They cut to 3, 2 and then 1 after the shock, too late.
+- So the village coordinated perfectly, on a limit that was too high.
+
+An earlier pair, made before seeds were repeatable (see RESEARCH.md), pointed the
+same way: the lake emptied in round 18 in B and round 7 in C.
+
+The full logs of this pair are in `demo/`. Condition C's manifest says `-dirty`
+because the analysis code was edited during the run; the simulation code was not.
 
 ## How it works
 
@@ -76,8 +102,8 @@ Use `--model llama3.1:latest` for a smaller, faster model. Settings are in
 - Results depend on one model, one prompt wording and invented lake parameters.
 - The regrowth rule differs from the original brief; [RESEARCH.md](RESEARCH.md)
   explains why, along with the hypotheses, design choices and coding rubric.
-- Local inference can vary slightly between machines and Ollama versions even with a
-  fixed seed.
+- Seeds repeated exactly on one machine in a 3-round check. Other hardware or Ollama
+  versions may give different replies.
 - Agreements between households need hand-coding. The automatic "candidate cap"
   columns only help find the messages.
 

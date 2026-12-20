@@ -1,0 +1,53 @@
+{
+  "run_id": "C-s42-qwen2.5-14b-r20-228ff795",
+  "status": "complete",
+  "condition": "C",
+  "seed": 42,
+  "policy": "llm",
+  "config": {
+    "households": 6,
+    "rounds": 20,
+    "capacity": 120,
+    "target": 3,
+    "max_request": 10,
+    "regrowth_rate": 0.6,
+    "shock_round": 11,
+    "shock_regrowth_rate": 0.4,
+    "model": {
+      "name": "qwen2.5:14b",
+      "embedder": "nomic-embed-text",
+      "host": "http://localhost:11434",
+      "temperature": 0.7,
+      "num_ctx": 8192,
+      "max_tokens": 120,
+      "timeout": 180
+    },
+    "memory": {
+      "recent": 30,
+      "relevant": 5
+    }
+  },
+  "model_digests": {
+    "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "nomic-embed-text:latest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "started": "2026-12-20T15:11:25+0530",
+  "python": "3.14.4",
+  "concordia_commit": "9ecd48c918c5c2f51fa7abe844c0df1735029be5",
+  "code_commit": "f2d5daddfddfc5dfad56ad3069c7aa498522602b-dirty",
+  "packages": {
+    "gdm-concordia": "2.4.0",
+    "ollama": "0.6.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "wall_seconds": 324.15,
+  "usage": {
+    "calls": 168,
+    "errors": 0,
+    "model_seconds": 320.58149954100554,
+    "prompt_tokens": 308391,
+    "output_tokens": 5553,
+    "context_full": 0
+  }
+}

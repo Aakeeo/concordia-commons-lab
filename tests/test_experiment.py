@@ -48,3 +48,12 @@ def test_batch_and_analyze(tmp_path, capsys):
   assert len(list(tmp_path.glob('*/manifest.json'))) == 8
   manifest = json.loads(next(tmp_path.glob('*/manifest.json')).read_text())
   assert manifest['policy'] == 'greedy'
+
+
+def test_runs_from_different_setups_are_never_paired(tmp_path):
+  for condition, target in (('B', 3), ('C', 4)):
+    cfg = experiment.load_config(CFG, rounds=2, target=target)
+    experiment.run(cfg, condition, 1, 'fixed', tmp_path)
+  runs, _ = metrics.load_all(tmp_path)
+  table = metrics.pd.DataFrame([metrics.summarize(r) for r in runs])
+  assert metrics.paired(table, 'B', 'C', ['final_stock']).empty

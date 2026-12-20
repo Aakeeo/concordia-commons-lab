@@ -68,6 +68,7 @@ def summarize(run) -> dict:
       'policy': man['policy'],
       'model': cfg['model']['name'] if man['policy'] == 'llm' else man['policy'],
       'rounds': cfg['rounds'],
+      'setup': man['run_id'].rsplit('-', 1)[-1],  # hash of config and code
       'final_stock': int(stock.stock_after_regrowth.iloc[-1]),
       'mean_stock_share': stock.stock_after_regrowth.mean() / cfg['capacity'],
       'depleted_rounds': len(depleted),
@@ -107,7 +108,7 @@ def summarize(run) -> dict:
 
 def paired(summary: pd.DataFrame, first: str, second: str, metrics) -> pd.DataFrame:
   """Differences (second - first) between runs matched on seed and setup."""
-  keys = ['seed', 'model', 'rounds']
+  keys = ['seed', 'model', 'rounds', 'setup']
   a, b = (summary[summary.condition == c].set_index(keys)[list(metrics)]
           for c in (first, second))
   return (b - a).dropna(how='all').reset_index().assign(pair=f'{second}-{first}')
